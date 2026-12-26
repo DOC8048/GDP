@@ -23,7 +23,7 @@
 - Точка 2022 года входит и в историческую часть, и в прогноз — для бесшовного перехода
 
 ## Запуск
-Веб-приложение существует по [ссылке](https://finanslk5.streamlit.app/) или стандартно:
+Веб-приложение существует по [ссылке](https://doc8048-gdp-app-refactor-3naqhs.streamlit.app/) или стандартно:
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
