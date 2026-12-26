@@ -290,7 +290,7 @@ fig.update_layout(
     template="plotly_white"
 )
 
-st.plotly_chart(fig, width=True)
+st.plotly_chart(fig,  width='stretch')
 
 # Подпись-оговорка
 country_names = df_medison.drop_duplicates('countrycode').set_index('countrycode')['country']
