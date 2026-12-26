@@ -83,7 +83,7 @@ def _fetch_json(url, timeout=90, attempts=2):
             last_err = e
             if attempt < attempts:
                 time.sleep(3 * attempt)
-    raise last_err
+    raise last_err # type: ignore
 
 
 def _records_from_imf(data):
@@ -158,10 +158,10 @@ def build_growth(codes):
         series = growth_by_iso.loc[iso3]
         growth[code] = {}
         for yr in YEARS_FORECAST:
-            if yr not in series.index or pd.isna(series[yr]):
+            if yr not in series.index or pd.isna(series[yr]): # type: ignore
                 continue
             try:
-                growth[code][int(yr)] = float(series[yr])
+                growth[code][int(yr)] = float(series[yr]) # type: ignore
             except (ValueError, TypeError):
                 growth[code][int(yr)] = None
     return growth
@@ -290,7 +290,7 @@ fig.update_layout(
     template="plotly_white"
 )
 
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width=True)
 
 # Подпись-оговорка
 country_names = df_medison.drop_duplicates('countrycode').set_index('countrycode')['country']
